@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>3 + 5 をズームする | コンピュータの抽象化階層</title>
+<meta name="description" content="3 + 5 という計算が、プログラムから電子の動きまで各階層でどう実現されるかを、拡大しながらたどれる図解。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='2' y='2' width='28' height='28' rx='5' fill='%231d2733'/><rect x='9' y='9' width='14' height='14' rx='3' fill='%23fff3bf'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>足し算をズームする</h1>
+    <div class="eq" role="group" aria-label="計算する値">
+      <label class="num a"><span>a</span><input id="a" type="number" inputmode="numeric" min="0" max="127" value="3" aria-label="a の値（0〜127）"></label>
+      <b>+</b>
+      <label class="num b"><span>b</span><input id="b" type="number" inputmode="numeric" min="0" max="127" value="5" aria-label="b の値（0〜127）"></label>
+      <b>=</b><output id="r">?</output>
+    </div>
+    <button id="ladderBtn" type="button" aria-expanded="false" aria-controls="rail">全階層</button>
+  </header>
+  <nav id="rail" aria-label="階層"></nav>
+  <main>
+    <canvas id="cv" tabindex="0" role="application" aria-label="拡大できる図。上下キーで階層を移動、左右キーで1ステップ、スペースで再生"></canvas>
+    <div class="zoom"><button id="in" type="button" aria-label="一段深い階層へ">＋</button><button id="out" type="button" aria-label="一段浅い階層へ">−</button></div>
+    <div id="hint">スクロールかピンチで拡大。枠を押すと解説が出て、もう一度押すと中へ入る</div>
+    <ul id="a11y" class="sr" aria-label="図の要素"></ul>
+  </main>
+  <section id="info"><div><h2><span id="it"></span><small id="rel"></small></h2><p id="ip"></p></div><button id="enter" type="button">中を見る</button></section>
+  <footer>
+    <p id="now" aria-live="polite"></p>
+    <div class="ctl">
+      <button id="reset" type="button" aria-label="最初に戻す"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5 9 12l10 7z"/></svg></button>
+      <button id="prev" type="button" aria-label="1ステップ戻る"><svg viewBox="0 0 24 24"><path d="m15 5-8 7 8 7"/></svg></button>
+      <button id="play" type="button" aria-label="再生"><svg viewBox="0 0 24 24"><path id="playIcon" d="M7 4v16l13-8z"/></svg></button>
+      <button id="next" type="button" aria-label="1ステップ進む"><svg viewBox="0 0 24 24"><path d="m9 5 8 7-8 7"/></svg></button>
+      <div id="track"><div id="segs" aria-hidden="true"></div><input id="seek" type="range" min="0" max="1" step="0.001" value="0" aria-label="実行の進み具合"></div>
+      <select id="speed" aria-label="再生速度"><option value="0.5">0.5倍</option><option value="1" selected>1倍</option><option value="2">2倍</option></select>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
