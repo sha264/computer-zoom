@@ -2,9 +2,10 @@
 
 `3 + 5` が、プログラムから電子の動きまでの11階層でどう実現されるかを、拡大しながらたどる静的Webアプリ。ビルドも外部ライブラリも不要。
 
+- 開く: https://sha264.github.io/computer-zoom/
 - 手元で開く: `npm start` → http://localhost:8123
 - テスト: `npm test`
-- 公開: GitHub のリポジトリ設定 Pages → Source を「GitHub Actions」にして `main` へ push（`.github/workflows/pages.yml`）
+- 公開: `main` へ push すると、テストに通ったものだけが自動で公開される（`.github/workflows/pages.yml`）
 
 ## 構造
 
