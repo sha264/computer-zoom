@@ -23,6 +23,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: mkdir site && cp -r index.html style.css js site/
+      - uses: sha264/sha264.github.io/.github/actions/offline@main
+        with: { path: site }
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
       - id: d
